@@ -44,4 +44,6 @@ const dossier = buildDossier(outDir, {
   app_max_bytes: 16777216,
 });
 writeFileSync(join(outDir, 'dossier.json'), dossier);
-console.log(`Wrote ${outDir}/dossier.json (${dossier.length} bytes).`);
+// String.length counts UTF-16 code units, not bytes; the file is written
+// as UTF-8, so measure the true byte size for the log line.
+console.log(`Wrote ${outDir}/dossier.json (${Buffer.byteLength(dossier, 'utf8')} bytes).`);
